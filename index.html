@@ -32,13 +32,18 @@
     <div class="screen" id="screen" data-animation="cast: the match leaves the phone and lands on the TV" aria-hidden="true">
       <div class="pic" id="pic"><img src="assets/cricket.jpg" alt=""></div>
       <aside class="score" id="score" data-animation="scorecard: slides in beside the match">
-        <p class="tabs"><b>Now</b><span>Scorecard</span><span>Series</span></p>
-        <p class="side dimmed"><i style="background:#7a808c">HIL</i>Hills<em>312 &amp; 268</em></p>
-        <p class="side"><i style="background:#ffc93d;color:#15171d">HAR</i>Harbour<em><small>341 &amp;</small> 187/4</em></p>
-        <p class="need"><b>Need 53</b><span>48.3 overs</span></p>
-        <table><tr><th>Batting<th>R<th>B<th>4s<th>6s<tr><td>Mehra *<td>74<td>112<td>8<td>1<tr><td>Okafor<td>31<td>46<td>4<td>0</table>
-        <table><tr><th>Bowling<th>O<th>M<th>R<th>W<tr><td>Lindqvist<td>14.3<td>2<td>51<td>2</table>
-        <div class="balls"><span>Last six balls</span><p><i>1</i><i class="o"></i><i class="four">4</i><i class="o"></i><i class="o"></i><i>2</i></p></div>
+        <div class="chase">
+          <p class="team"><i>HAR</i>Harbour<span>48.3 overs</span></p>
+          <p class="total">187<small>/4</small></p>
+          <p class="need"><b>Need 53</b><span>Target 240</span></p>
+          <div class="run" data-animation="chase: fills to the current score"><i></i></div>
+        </div>
+        <ul>
+          <li class="on"><b>Mehra</b><span>112 balls<span>8 fours</span><span>1 six</span></span><em>74</em></li>
+          <li><b>Okafor</b><span>46 balls<span>4 fours</span></span><em>31</em></li>
+          <li class="bowl"><b>Lindqvist</b><span>14.3 overs<span>2 maidens</span></span><em>2/51</em></li>
+        </ul>
+        <p class="over" data-animation="last six balls: the newest ball drops in on the right"><i>1</i><i class="o"></i><i class="four">4</i><i class="o"></i><i class="o"></i><i>2</i></p>
       </aside>
     </div>
 

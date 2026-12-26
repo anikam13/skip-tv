@@ -28,14 +28,17 @@ function layout() {
   const top = (ROOM.y + ROOM.th / 2) * k;
   const cy = (s, f) => tall ? H * f : Math.min(H * f, top * s);
   L = { W, H, tall, k, iw, tw, th, top, s0, s2, y0: cy(s0, .43), y1: cy(1, .36), y2: cy(s2, .42) };
-  if (tall) { L.y0 = Math.max(H * .6, th / 2 + 320); L.y1 = H * .36; L.y2 = H * .42; }
+  // On a phone: the TV near the top with the words on it, the buttons under it, then the phone.
+  const spare = Math.max(0, H - 640);
+  if (tall) { L.y0 = 78 + th / 2 + spare * .16; L.y1 = H * .36; L.y2 = H * .42; }
 
   room.style.width = iw * s2 + 'px'; room.style.height = iw * ROOM.h / ROOM.w * s2 + 'px';
   screen.style.width = tw * s2 + 'px'; screen.style.height = th * s2 + 'px';
 
-  // Words start on the dark TV; on a phone they sit above it.
+  // Words start on the dark TV.
   if (tall) {
-    words.style.cssText = `width:${W}px;height:${L.y0 - th / 2 - 70}px;top:64px;padding:0 22px;--h:${Math.min(64, (W - 46) / 9.6)}px`;
+    words.style.cssText = `width:${W}px;height:${th}px;--h:${tw * .097}px;--gap:${40 + spare * .1}px`;
+    L.low = Math.min(H * .87, L.y0 + th / 2 + 40 + spare * .1 + words.querySelector('.acts').offsetHeight + 34 + spare * .08);
   } else {
     words.style.cssText = `width:${tw * s0}px;height:${th * s0}px;--h:${tw * s0 * .084}px`;
   }
@@ -69,10 +72,10 @@ function draw() {
   words.style.opacity = 1 - gone;
   words.style.visibility = gone > .98 ? 'hidden' : 'visible';
   if (!L.tall) { const z = s / L.s0; words.style.transform = `translate(${L.W / 2 - L.tw * L.s0 / 2 * z}px,${cy - L.th * L.s0 / 2 * z}px) scale(${z})`; }
-  else words.style.transform = `translateY(${-60 * gone}px)`;
+  else words.style.transform = `translateY(${cy - L.th / 2}px)`;
 
   // Phone
-  const low = L.H * (L.tall ? .87 : .845), high = L.tall ? L.H * .54 : Math.max(L.y1 + L.th / 2 + 18, L.H * .5);
+  const low = L.tall ? L.low : L.H * .845, high = L.tall ? L.H * .54 : Math.max(L.y1 + L.th / 2 + 18, L.H * .5);
   const py = mix(mix(low, high, back), L.H * 1.12, span(p, .62, .8));
   hand.style.transform = `translate(${L.px}px,${py}px)`;
   $('send').style.transform = `scale(${1 - press * .06})`;
@@ -175,6 +178,6 @@ dock.addEventListener('keydown', e => {
 choose('movies', true);
 
 /* ---------- Entrances: once each ---------- */
-const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), { threshold: .25 });
+const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), { threshold: .08, rootMargin: '0px 0px -6% 0px' });
 document.querySelectorAll('.rise,.trio-phones').forEach(e => seen.observe(e));
 }
